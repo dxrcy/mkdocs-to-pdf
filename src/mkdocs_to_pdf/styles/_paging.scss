@@ -28,10 +28,12 @@
   }
 }
 
-// A bitmap taller than the printable area cannot be split, so WeasyPrint drops
-// everything after it (#116). Cap it to the A4 content box (297mm - 2 * 25mm
-// margin) so tall images scale to fit instead.
-img {
+// An image or inline SVG taller than the printable area cannot be split, so
+// WeasyPrint drops everything after it (#116).
+// Cap it to the A4 content box (297mm - 2 * 25mm margin) so tall graphics
+// scale to fit instead.
+img,
+svg {
   max-height: 240mm;
 }
 
