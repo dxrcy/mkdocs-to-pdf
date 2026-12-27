@@ -42,6 +42,12 @@ svg {
   padding: 1px;
 }
 
+// Prince by default treats `details` as inline, unlike WeasyPrint.
+// This breaks things when the element has padding/border/etc.
+:where(details, summary) {
+  display: block;
+}
+
 h1,
 h2,
 h3,
