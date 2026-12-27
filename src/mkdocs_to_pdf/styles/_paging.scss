@@ -37,6 +37,11 @@ svg {
   max-height: 240mm;
 }
 
+// WeasyPrint does this already. Make it consistent for all engines.
+:where(td, th) {
+  padding: 1px;
+}
+
 h1,
 h2,
 h3,
