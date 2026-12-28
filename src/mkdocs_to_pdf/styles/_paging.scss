@@ -114,6 +114,12 @@ section + section {
   }
 }
 
+// Avoid unwanted blank pages before cover page.
+// Such as when using body::before.
+body > article:first-child {
+  page-break-before: auto;
+}
+
 section.two-columns {
   columns: 2;
   column-gap: 1cm;
