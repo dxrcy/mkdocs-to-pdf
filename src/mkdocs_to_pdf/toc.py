@@ -20,6 +20,8 @@ def make_indexes(  # ruff: ignore[complex-structure, too-many-statements]
         options: The options of this sequence.
 
     """
+    _assign_missing_heading_ids(soup)
+
     # Step 1: (re)ordered headings
     _inject_heading_order(soup, options)
 
@@ -108,6 +110,24 @@ def make_indexes(  # ruff: ignore[complex-structure, too-many-statements]
         return
 
     soup.body.insert(0, toc)
+
+
+def _assign_missing_heading_ids(soup: BeautifulSoup) -> None:
+    """Give headings without an `id` a unique id for TOC links."""
+    used_ids = {get_attribute(el, "id") for el in soup.find_all(id=True)}
+    counter = 1
+    for heading in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+        if get_attribute(heading, "id"):
+            continue
+
+        heading_id = f"pdf-heading-{counter}"
+        while heading_id in used_ids:
+            counter += 1
+            heading_id = f"pdf-heading-{counter}"
+
+        heading["id"] = heading_id
+        used_ids.add(heading_id)
+        counter += 1
 
 
 def _inject_heading_order(soup: BeautifulSoup, options: Options) -> None:
