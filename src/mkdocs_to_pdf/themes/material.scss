@@ -91,6 +91,15 @@
     &>table.highlighttable {
       margin: 0 0 0 0.7rem;
     }
+
+    // Material wraps each code line in an inline element, and highlighted
+    // lines are given `display: block`. Prince mishandles this
+    // block-within-inline structure and adds an empty line above. Lay each
+    // code line out as a block instead.
+    .highlight pre > code > span[id] {
+      display: block;
+    }
+
     table.highlighttable,
     table.highlighttable>tbody {
       width: 100%;
