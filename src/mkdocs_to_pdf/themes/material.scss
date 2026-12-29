@@ -123,6 +123,10 @@
 
     hr {
       border-bottom: 1px dotted #999;
+      // Material `hr` to have height `0.05rem` with `box-sizing: border-box`.
+      // Prince engine removes top margin for elements with zero content height.
+      // Explicitly set height to auto to prevent this.
+      height: auto;
     }
 
     .footnote {
